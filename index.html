@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Pocket Grid Scan · 本地识别</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:4vw;max-width:1150px;background:#f3f5ef;color:#183732;font:15px/1.6 system-ui}
+header,nav,label,article{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+main{display:grid;grid-template-columns:1fr 1fr;gap:24px}section{background:white;border-radius:18px;padding:22px;min-width:0}
+h1{letter-spacing:-1px;margin:0}small{color:#24765d}input,select,button{padding:8px;border:1px solid #ccd9ce;border-radius:8px;background:white;color:inherit;max-width:100%}
+input[type=number]{width:70px}button{cursor:pointer;background:#18584d;color:white}button:disabled{opacity:.4}label{margin:10px 0}
+#view{width:100%;cursor:crosshair;display:block;touch-action:none}article{border-bottom:1px solid #eee;padding:8px 0}select{max-width:65%}
+@media(max-width:760px){main{grid-template-columns:1fr}section{padding:14px}}
+</style>
+<header><h1>Pocket Grid Scan</h1><small>● 离线处理 · Local only</small></header>
+<p>匹配收藏截图与本地参考卡图。示例使用虚构图形，可直接试用。</p>
+<main><section>
+<nav><b>01　选择图片</b><button id="demo">重载示例</button></nav>
+<label>参考卡图 · 多选<input type="file" multiple id="refs" accept="image/png,image/jpeg,image/webp"></label>
+<label>收藏截图<input type="file" id="shot" accept="image/png,image/jpeg,image/webp"></label>
+<p id="info" role="status"></p>
+<b>02　校准网格</b>
+<p>在图上依次点选第一张完整卡的左上角和最后一张的右下角。排除标题、底栏和残行。</p>
+<nav><label>列<select id="cols"><option>3</option><option>5</option></select></label>
+<label>行<input id="rows" type="number" min="1" max="40" value="2"></label>
+<label>列隙 %<input id="gx" type="number" value="6" min="0" max="45"></label>
+<label>行隙 %<input id="gy" type="number" value="10" min="0" max="45"></label></nav>
+<canvas id="view"></canvas>
+<nav><button id="reset">选取全图</button><button id="scan">识别卡片</button></nav>
+</section><section>
+<nav><b>03　复核结果</b><button id="save" disabled>导出 JSON</button></nav>
+<p>差值越小越接近。待确认项默认留空，空槽请选「跳过」。</p>
+<div id="results"></div></section></main>
+<script src="grid.js"></script><script src="app.js"></script>
+</html>

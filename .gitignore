@@ -1,0 +1,9 @@
+*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/grid.js
+!/grid.test.js
+!/app.js
+!/index.html
+!/CONTRIBUTING.md
